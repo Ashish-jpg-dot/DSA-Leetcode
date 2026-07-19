@@ -1,0 +1,50 @@
+flowchart TD
+    A["🎯 Goal: ₹1Cr+ in 4 Years\nFAANG-Level Product Company"] --> B
+
+    B["Phase 0 — Foundation\nWeek 1-2\nCS50x · roadmap.sh · Notion + GitHub setup"]
+    B --> C
+
+    C["Floor 1 — Systems, OS & Linux\nWeek 2-6\nLinuxJourney · OverTheWire · OSTEP ch1-10"]
+    C --> D
+
+    D["Floor 2 — Python & Software\nWeek 4-12\nCS50P · Exercism.io · freeCodeCamp\nBuild 1 project/week"]
+    D --> E
+    D --> F
+
+    E["Floor 3a — Networks\nWeek 8-20\nNetworkChuck · TryHackMe · Wireshark"]
+    F["Floor 3b — Build Things\nWeek 8-20\nThe Odin Project · GitHub"]
+
+    E --> G
+    F --> G
+
+    G["Floor 4 — Data & AI\nMonth 4+\nfast.ai · Kaggle · 3Blue1Brown"]
+    G --> H
+
+    H["Phase 5 — Peter Steinberger Moment\nReal project · All 4 floors · Ship it"]
+
+    subgraph DSA ["DSA Track — Runs Through Everything"]
+        I["Day 1 — Arrays Basics\n#1 Two Sum ✓\n#26 Remove Duplicates ✓\n#121 Buy Sell Stock ✓"]
+        I --> J
+        J["Day 2 — Prefix Sum + Sliding Window\n#303 Range Sum Query ✓\n#643 Max Average Subarray ✓\n#209 Min Size Subarray Sum ✓"]
+        J --> K
+        K["Day 3 — Arrays continued\nRevision first → then new problems"]
+        K --> L
+        L["Month 1-6 Target\n150 Medium problems\nArrays → Hashing → Two Pointer\nRecursion → LinkedList → Stack\nTree → Graph → DP"]
+    end
+
+    subgraph PATTERNS ["Patterns Library"]
+        P1["HashMap — O(n) lookup"]
+        P2["Two Pointer — same array, two indices"]
+        P3["Single Pass — track one variable"]
+        P4["Prefix Sum — precompute, query O(1)"]
+        P5["Fixed Window — subtract left, add right"]
+        P6["Variable Window — expand right, shrink left"]
+    end
+
+    subgraph RULES ["Non-Negotiable Rules"]
+        R1["Daily: 1 concept + 2 problems + 1 revision"]
+        R2["Stuck 20min → hint only\nStuck 30min → read then rewrite"]
+        R3["2-day miss rule → redo last week"]
+        R4["Every problem → GitHub commit"]
+        R5["No new problems until revision passes"]
+    end
