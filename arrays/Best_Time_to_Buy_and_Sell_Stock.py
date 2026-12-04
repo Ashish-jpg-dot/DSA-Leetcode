@@ -14,26 +14,21 @@
 # Output: 0
 # Explanation: In this case, no transactions are done and the max profit = 0.
 
-
-class Solution(object):
-    def maxProfit(self, prices):
-        """
-        :type prices: List[int]
-        :rtype: int
-        """
-        profit = 0
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        max_profit = 0
         buy = prices[0]
-        sell = prices[0]
-        netProfit=profit
 
-        for price in prices:
-            sell = price
-            profit = sell-buy
-            if buy < price:
-                buy=price
-            if netProfit<profit:
-                netProfit=profit
-        return netProfit
-    
+        for i in range(1, len(prices)):
+            current_profit = prices[i] - buy
+
+            if current_profit > max_profit:
+                max_profit = current_profit
+
+            if prices[i] < buy:
+                buy = prices[i]
+
+        return max_profit
+            
 a=Solution()
 print(a.maxProfit([7,1,5,3,6,4]))

@@ -26,11 +26,8 @@ class NumArray(object):
         self.nums=nums
 
     def sumRange(self, left, right):
-        self.left = left
-        self.right = right
-        if left<=right:
+        if left <= right:
             return sum(self.nums[left:right+1])
-
 
 # --- test block: delete before submitting to LeetCode ---
 obj = NumArray([-2, 0, 3, -5, 2, -1])
