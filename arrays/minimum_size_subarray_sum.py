@@ -14,22 +14,28 @@
 # Output: 0
 
 
-nums = [2,3,1,2,4,3]
-target = 7
-left = 0
-current_sum = 0
-min_length = float('inf')
+class Solution(object):
+    def minSubArrayLen(self, target, nums):
+        """
+        :type target: int
+        :type nums: List[int]
+        :rtype: int
+        """
+        left = 0
+        current_sum = 0
+        min_length = float('inf')
 
-for right in range(len(nums)):
-    current_sum += nums[right]
-    if min_length == float('inf'):
-        print(0)
+        for right in range(len(nums)):
+            current_sum += nums[right]
 
-    while current_sum >= target:
-        # 1. Update min_length
-        min_length = min(min_length, right - left + 1)
-        # 2. Subtract nums[left]
-        current_sum = current_sum - nums[left]
-        # 3. Move left forward
-        left+=1
-print(min_length)
+            while current_sum >= target:
+                # 1. Update min_length
+                min_length = min(min_length, right - left + 1)
+                # 2. Subtract nums[left]
+                current_sum = current_sum - nums[left]
+                # 3. Move left forward
+                left+=1
+        if min_length == float('inf'):
+            return 0
+        else:
+         return min_length
