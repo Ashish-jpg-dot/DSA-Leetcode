@@ -23,12 +23,12 @@ class Solution(object):
         product = 1
         product_array = [1]*n
 
-        # Prefix: Left to Right
+        # Prefix
         for i in range(n):
             product_array[i] = prefix
             prefix *= nums[i]
 
-        # Suffix: Right to Left
+        # Suffix
         for i in range(n - 1, -1, -1):
             product_array[i] = suffix*product_array[i]
             suffix = (suffix*nums[i])
