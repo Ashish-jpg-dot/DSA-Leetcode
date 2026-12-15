@@ -27,6 +27,7 @@ class Solution(object):
         """
         emptyDict = {}
         for word in strs:
+            print(emptyDict)
             sorted_word = "".join(sorted(word))
             if sorted_word in emptyDict:
                 emptyDict[sorted_word].append(word)
