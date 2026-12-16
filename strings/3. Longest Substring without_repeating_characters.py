@@ -19,25 +19,21 @@
  
 class Solution(object):
     def lengthOfLongestSubstring(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
         left = 0
-        right = 0
         window = set()
-        max_length = right - left
-        for i, char in enumerate(s):
-            if char not in window:
-                window.add(char)
-                right+=1
-                print(window)
-            else:
-                left+=1
-                
-            max_length = max(max_length,(right-left))
-        return max_length
+        max_length = 0
 
+        for i, char in enumerate(s):
+            while char in window:
+                window.remove(s[left])
+                left += 1
+
+            window.add(char)
+            
+            current_length = i - left + 1
+            max_length = max(max_length, current_length)
+        return max_length
+    
 a = Solution()
 print(a.lengthOfLongestSubstring("abcabcbb"))
 print(a.lengthOfLongestSubstring("bbbbb"))

@@ -21,18 +21,17 @@ class Solution(object):
         :type nums: List[int]
         :rtype: int
         """
-        current_sum = 0
-        max_sum = float('-inf')
-        print(max_sum)
-        for i in range(len(nums)):
-            current_sum = current_sum+nums[i]
+        left = 0
+        current_sum = float('-inf')
+        bestSum = nums[0]
+        for num in nums:
+            current_sum = max(num, current_sum + num)
+            bestSum = max(bestSum,current_sum)
+        return bestSum
 
-            if current_sum > max_sum:
-                max_sum = current_sum
-                # print(max_sum)
-            if current_sum < 0:
-                current_sum = 0
-        return max_sum
 a = Solution()
-b = a.maxSubArray(nums = [-1])
-print(b)
+print(a.maxSubArray([-2,1,-3,4,-1,2,1,-5,4])) #output get 6
+print(a.maxSubArray([5,4,-1,7,8]))
+print(a.maxSubArray([1]))
+print(a.maxSubArray([-2,-1]))
+print(a.maxSubArray([-1,0]))
