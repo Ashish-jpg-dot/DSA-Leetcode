@@ -42,7 +42,7 @@ class Solution(object):
                 dictionary[num] +=1
             else:
                 dictionary[num] =1
-        sorted_keys = sorted(dictionary, key=dictionary.get, reverse=True)
+        sorted_keys = sorted(dictionary, key=dictionary.get, reverse=True) # type: ignore
         return sorted_keys[:k]
 
         
