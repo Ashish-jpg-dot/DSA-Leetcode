@@ -38,10 +38,8 @@ class Solution(object):
             mid = (l+r)//2
             if nums[mid] > nums[r]:
                 l = mid+1
-                print(f"mid > r")
             elif nums[mid] < nums[r]:
                 r = mid
-                print(f"mid < r")
         return nums[l]
             
 
